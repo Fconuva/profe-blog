@@ -1,3 +1,11 @@
+## 02-dic-2026 · NM3: guía digital de la película «El señor de las moscas» (1990)
+
+- Orden de Francisco: publicar en NM3 una versión digital de la guía de cine para ver la película de Harry Hook en dos clases (90 minutos hasta 1:14:10; 45 minutos para el final, la discusión y el cierre escrito).
+- Página nueva `nm3/senor-de-las-moscas-pelicula/`. Los textos se copiaron de la guía impresa. No se publicó la «Hoja del docente» ni los campos de nombre, RUT y curso.
+- Adaptación al teléfono: sin líneas para escribir. Se trabaja en grupo y cada estudiante responde en su cuaderno con el número del momento. Los 21 momentos van numerados; en el teléfono cada uno es una tarjeta y en pantallas anchas se leen como tabla. Las 5 pausas van destacadas.
+- Tarjeta nueva en `nm3/index.html` después de la prueba de la novela (14 a 15 tarjetas). Entrada en el manifiesto de release. Lleva el panel para anotar.
+- Revisada en el navegador a 390 y 1366 px: sin desborde horizontal.
+
 ## 26-nov-2026 · Promedio del 2.º semestre de 2.º A y B HC enviado a las titulares de Lengua y Literatura
 
 - Orden de Francisco: mandar a las titulares de 2.º A HC y 2.º B HC en Lengua y Literatura el promedio del 2.º semestre del Taller de Comprensión Lectora, para que lo ingresen en su asignatura.

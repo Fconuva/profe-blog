@@ -1,0 +1,44 @@
+name: Precios WoW (diario)
+
+# Actualiza wow/precios.json con la subasta de WoW Forever (JcJ · Alianza · US).
+# Solo toca ese archivo; el push a main hace que Vercel publique /wow con los precios nuevos.
+on:
+  schedule:
+    - cron: '0 13 * * *' # 10:00 en Chile (horario de verano)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wow-precios
+  cancel-in-progress: false
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Leer precios
+        run: node scripts/wow-precios.mjs
+      - name: Guardar si cambiaron
+        run: |
+          if git diff --quiet -- wow/precios.json; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "wow-precios[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wow/precios.json
+          git commit -m "chore(wow): precios de subasta del $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

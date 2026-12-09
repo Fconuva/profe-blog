@@ -19,6 +19,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("nm4");
   eleventyConfig.addPassthroughCopy("publicaciones");
   eleventyConfig.addPassthroughCopy("trivia");
+  // wow/: guía BiS de WoW Forever (página estática + precios.json que actualiza .github/workflows/wow-precios.yml).
+  eleventyConfig.addPassthroughCopy("wow");
   eleventyConfig.addPassthroughCopy("testimonios");
 
   // Ignore old/irrelevant files
